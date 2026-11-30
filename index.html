@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casita Robada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: fanzine de estudiantes de cine, cálido, juguetón, con oficio
    IDEA: un póster pegado en el pasillo de FADU + la pantalla de una cámara grabando
@@ -46,6 +46,39 @@ nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 nav ul{display:flex;gap:6px 22px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap;font-weight:700;font-size:15px}
 nav ul a{text-decoration:none;padding:10px 0;display:inline-block}
 nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* intro con video */
+.intro{position:relative;height:calc(100svh - 64px);min-height:480px;overflow:hidden;background:#F76B6B;display:grid;place-items:center}
+.intro video{position:absolute;inset:0;width:100%;height:100%}
+.v-back{object-fit:cover;filter:blur(28px) saturate(1.1);transform:scale(1.15);opacity:.9}
+.v-front{object-fit:contain}
+.intro-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(5vw,18px);background:rgba(58,58,58,.88);color:#fff;font:600 16px 'Inter Tight',sans-serif}
+@media(max-width:600px){.intro-bar span{font-size:14px}.v-front{object-fit:cover}.v-back{display:none}}
+
+/* fiesta La Casita 2.0 */
+.fiesta{position:relative;overflow:hidden;background:#F4F4F4;color:#3a3a3a;padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.fiesta .glow{position:absolute;border-radius:50%;pointer-events:none}
+.g1{width:420px;height:420px;right:-80px;top:-80px;background:radial-gradient(circle,rgba(244,244,244,0) 38%,rgba(178,232,248,.9) 55%,rgba(244,244,244,0) 72%)}
+.g2{width:560px;height:560px;left:-240px;bottom:-200px;background:radial-gradient(circle,rgba(178,232,248,.8),rgba(244,244,244,0) 68%)}
+.g3{width:480px;height:480px;left:40%;bottom:-260px;background:radial-gradient(circle,rgba(255,170,170,.55),rgba(244,244,244,0) 68%)}
+.fiesta .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.f-kick{font:600 17px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.f-title{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(56px,8.4vw,120px);line-height:.92;color:#F76B6B;letter-spacing:-.03em;margin:10px 0 18px;text-transform:uppercase}
+.f-title span{display:inline-block;background:#3a3a3a;color:#fff;font-size:.42em;padding:.08em .25em .14em;transform:rotate(-2deg);vertical-align:middle}
+.f-lineup{font:500 clamp(34px,4.4vw,56px)/1 'Inter Tight',sans-serif;letter-spacing:-.06em;margin:0 0 22px}
+.f-lineup b{color:#F76B6B;font-size:.7em;vertical-align:middle}
+.f-data{display:grid;gap:0;margin:0 0 26px;max-width:560px}
+.f-data div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:2px solid #dcdcdc}
+.f-data div:last-child{border-bottom:2px solid #dcdcdc}
+.f-data dt{font:700 15px 'Inter Tight',sans-serif;color:#F0504F}
+.f-data dd{margin:0;font:500 19px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.pill.red{background:#F76B6B;color:#fff}.pill.dark{background:#3a3a3a;color:#fff}
+.f-note{font:500 16px 'Inter Tight',sans-serif;margin:16px 0 0;color:#555}
+.f-flyers{position:relative;aspect-ratio:1/1.08;max-width:520px;width:100%;justify-self:center}
+.f-flyers img{position:absolute;width:74%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 20px 44px rgba(58,58,58,.25);border:8px solid #fff}
+.fl1{right:0;top:0;transform:rotate(3deg);z-index:2}
+.fl2{left:0;bottom:0;transform:rotate(-5deg)}
+@media(max-width:900px){.fiesta .wrap{grid-template-columns:minmax(0,1fr)}.f-flyers{max-width:420px}}
 
 /* hero */
 .hero{padding-top:clamp(24px,4vw,56px);overflow:hidden}
@@ -156,6 +189,7 @@ footer .brand{font-size:18px}footer .brand img{width:30px}
   <div class="wrap">
     <a class="brand" href="#inicio"><img src="img/logo-cream.png" alt="">CASITA ROBADA</a>
     <ul>
+      <li><a href="#fiesta">La fiesta</a></li>
       <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#hacemos">Qué hacemos</a></li>
       <li><a href="#rifa">La rifa</a></li>
@@ -164,6 +198,40 @@ footer .brand{font-size:18px}footer .brand img{width:30px}
     <a class="pill blue" href="https://www.instagram.com/casitarobadaprod/" target="_blank" rel="noopener">Seguinos</a>
   </div>
 </nav>
+
+<section class="intro" aria-label="La Casita 2.0">
+  <video class="v-back" autoplay muted loop playsinline poster="img/flyer04.jpg" aria-hidden="true"><source src="img/fiesta.mp4" type="video/mp4"></video>
+  <video class="v-front" autoplay muted loop playsinline poster="img/flyer04.jpg" aria-label="Flyer animado de La Casita 2.0"><source src="img/fiesta.mp4" type="video/mp4"></video>
+  <div class="intro-bar">
+    <span>La Casita 2.0 · viernes 11/12 · Otra Historia Club Cultural</span>
+    <a class="pill red" href="#fiesta">Info y donaciones ↓</a>
+  </div>
+</section>
+
+<section class="fiesta" id="fiesta">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div><div class="glow g3" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="f-info">
+      <span class="f-kick">Casita Robada presenta</span>
+      <h2 class="f-title">La Casita <span>2.0</span></h2>
+      <p class="f-lineup">sofi cc <b>★</b> muñeko</p>
+      <dl class="f-data">
+        <div><dt>Cuándo</dt><dd>Viernes 11/12 · 23:59hs</dd></div>
+        <div><dt>Dónde</dt><dd>Otra Historia Club Cultural</dd></div>
+        <div><dt>Para qué</dt><dd>Todo lo que juntemos va a nuestra tesis</dd></div>
+      </dl>
+      <div class="ctas">
+        <a class="pill red" id="tecito" href="https://www.instagram.com/casitarobadaprod/" target="_blank" rel="noopener">Doná un tecito</a>
+        <a class="pill dark" href="https://www.instagram.com/casitarobadaprod/" target="_blank" rel="noopener">Entradas en @casitarobadaprod</a>
+      </div>
+      <p class="f-note">¿No podés venir? Igual podés sumar con lo que quieras en Tecito.</p>
+    </div>
+    <div class="f-flyers">
+      <img class="fl1" src="img/flyer04.jpg" alt="Flyer de La Casita 2.0: sofi cc y muñeko, Otra Historia Club Cultural, 11/12 a las 23:59hs">
+      <img class="fl2" src="img/flyer01.jpg" alt="" aria-hidden="true">
+    </div>
+  </div>
+</section>
 
 <header class="band coral hero" id="inicio">
   <div class="wrap">
