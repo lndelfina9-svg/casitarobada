@@ -325,7 +325,7 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
     <div class="money">
       <div>
         <div class="stat"><span>Presupuesto de la tesis</span><b id="m-meta">$20.000.000</b></div>
-        <div class="stat"><span>Juntado en Tecito</span><b id="m-rec">$0</b></div>
+        <div class="stat"><span>Juntado hasta ahora</span><b id="m-rec">$0</b></div>
         <div class="stat"><span>Donaciones recibidas</span><b id="m-don">0</b></div>
         <div class="bar" role="progressbar" aria-label="Avance hacia el presupuesto" aria-valuemin="0" aria-valuemax="100" id="m-bar"><i></i></div>
         <p class="barlab" id="m-pct">0% del presupuesto</p>
@@ -333,7 +333,7 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
       </div>
       <div class="donors">
         <h3>Quiénes nos bancan</h3>
-        <p style="margin:0">Gracias a cada persona que nos invitó un tecito.</p>
+        <p style="margin:0">Ya hay gente bancándonos. Gracias a cada persona que nos invitó un tecito.</p>
         <ul id="m-list"></ul>
         <p class="upd" id="m-upd"></p>
       </div>
@@ -432,10 +432,11 @@ const INTEGRANTES = [
 // Cuentas claras: actualizar a mano con los datos de Tecito.
 const TECITO = {
   presupuesto: 20000000,
-  recaudado: 0,            // pesos juntados en Tecito
+  recaudado: 1000000,      // pesos juntados (actualizar a mano)
   donantes: [              // [nombre, monto] (monto opcional)
+    ['Donación desde Bahía Blanca', 1000000]
   ],
-  actualizado: '',         // ej: '06/12/2026'
+  actualizado: '06/12/2026',
   link: 'https://tecito.app/casitarobadaprod'
 };
 /* ======================================== */
