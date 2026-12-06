@@ -136,6 +136,15 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
 .donors .empty{opacity:.65;font-weight:500}
 .upd{font-size:14px;opacity:.65;margin-top:14px}
 
+.pav{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--white);color:var(--ink);border-radius:999px;padding:8px 10px 8px 20px;margin:22px 0 0;font-weight:600;font-size:16px}
+.pav b{background:var(--ink);color:var(--white);border-radius:999px;padding:6px 14px;font-weight:700}
+/* marcas */
+.brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:36px 0 30px}
+.brand-card{background:var(--white);color:var(--ink);border-radius:26px;padding:28px 26px;display:flex;flex-direction:column;gap:10px}
+.brand-card svg{width:44px;height:44px}
+.brand-card h3{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:26px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.brand-card p{margin:0;font-size:17px}
+@media(max-width:900px){.brands{grid-template-columns:minmax(0,1fr)}}
 /* fiesta */
 .lineup{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(34px,5vw,66px);letter-spacing:-.03em;text-transform:uppercase;line-height:1;color:var(--ink);margin:22px 0 10px}
 .lineup i{font-style:normal;color:var(--white)}
@@ -196,6 +205,7 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
       <li><a href="#integrantes">Integrantes</a></li>
       <li><a href="#tesis">La tesis</a></li>
       <li><a href="#cuentas">Cuentas claras</a></li>
+      <li><a href="#marcas">Marcas</a></li>
       <li><a href="#fiesta">La fiesta</a></li>
     </ul>
     <a class="pill white" href="https://www.instagram.com/casitarobadaprod/" target="_blank" rel="noopener">Seguinos</a>
@@ -296,7 +306,8 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
     <div>
       <span class="kick">la tesis</span>
       <h2 class="wide">Estamos <span class="tag">filmando</span></h2>
-      <p class="lead" style="color:#fff">Son 10 jornadas de rodaje para el proyecto más grande que hicimos como casa. Acá vamos marcando cada día.</p>
+      <p class="pav"><span>Proyecto Audiovisual 4</span><b>Cátedra Smuggler</b></p>
+      <p class="lead" style="color:#fff">Es nuestro proyecto final de PAV 4: son 10 jornadas de rodaje para el proyecto más grande que hicimos como casa. Acá vamos marcando cada día.</p>
       <ol class="jornadas" aria-label="Avance del rodaje: 2 de 10 jornadas filmadas">
         <li class="ok">1</li><li class="ok">2</li><li class="next">3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li>
       </ol>
@@ -337,6 +348,26 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
         <ul id="m-list"></ul>
         <p class="upd" id="m-upd"></p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="band coral" id="marcas">
+  <div class="halo ring" style="width:520px;height:520px;left:-170px;bottom:-200px"></div>
+  <svg class="star" viewBox="0 0 100 100" style="right:7%;top:80px;width:90px" aria-hidden="true"><polygon fill="#fff" points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg>
+  <div class="wrap">
+    <span class="kick">marcas</span>
+    <h2 class="wide">¿Tenés una marca? <span class="tag">Sumate a la peli</span></h2>
+    <p class="lead" style="color:#fff">Si tenés una marca, un emprendimiento o algo para prestar y querés acompañar el rodaje de nuestra tesis, hay lugar para vos en la casita.</p>
+    <div class="brands">
+      <article class="brand-card"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#F76B6B" points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg><h3>Canje</h3><p>Productos o servicios que nos sirvan en el set: catering, vestuario, transporte, lo que se te ocurra.</p></article>
+      <article class="brand-card"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#F76B6B" points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg><h3>Equipos y locaciones</h3><p>Luces, cámaras, sonido o un lugar para filmar. Todo suma para que la peli se vea como la soñamos.</p></article>
+      <article class="brand-card"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="#F76B6B" points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg><h3>Aporte económico</h3><p>Hacer la tesis cuesta alrededor de $20 millones. Cualquier aporte nos acerca a la última jornada.</p></article>
+    </div>
+    <p style="font-weight:600;font-size:20px;color:#fff">Te contamos cómo te mostramos en nuestras redes, en esta página y en la película.</p>
+    <div class="ctas">
+      <a class="pill white" href="https://ig.me/m/casitarobadaprod" target="_blank" rel="noopener">Escribinos por Instagram</a>
+      <a class="pill ink" href="https://tecito.app/casitarobadaprod" target="_blank" rel="noopener">Doná un tecito</a>
     </div>
   </div>
 </section>
