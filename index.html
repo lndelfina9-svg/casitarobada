@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casita Robada</title>
+<meta name="claude:search" content="Sitio de una productora de cine estudiantil de FADU con sus integrantes, el diario de rodaje de su tesis y las cuentas de lo recaudado. Bandas coral y gris claro con tipografía ancha, fotos de detrás de escena y un tablero de jornadas filmadas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -66,7 +67,13 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
 
 /* intro con video de la fiesta */
 .intro{position:relative;height:calc(100svh - 64px);min-height:480px;overflow:hidden;background:var(--light)}
-.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity 1.2s;transform:scale(1.06)}
+.slides img.on{opacity:1;animation:kb 7s linear forwards}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.intro::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,30,30,.7),rgba(30,30,30,0) 55%);pointer-events:none}
+.intro-tag{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:calc(max(3vw,16px) + 72px);z-index:2;color:#fff}
+.intro-tag .wide{font-size:clamp(44px,8vw,110px);margin:0}
+.intro-bar{z-index:2}
 .intro-bar{position:absolute;left:max(3vw,16px);bottom:max(3vw,16px);display:flex;gap:10px;flex-wrap:wrap}
 .intro-bar .pill{box-shadow:0 6px 18px rgba(58,58,58,.25)}
 @media(max-aspect-ratio:4/5){.intro-bar{left:0;right:0;bottom:16px;justify-content:center}}
@@ -108,7 +115,7 @@ nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
 .card p{margin:0;font-size:17px}
 
 /* tesis */
-.jornadas{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;max-width:560px}
+.jornadas{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;max-width:660px}
 .jornadas li{aspect-ratio:1;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:clamp(14px,2vw,24px);color:var(--ink)}
 .jornadas li.ok{background:var(--ink);color:var(--white)}
 .jornadas li.next{background:var(--white);border-color:var(--white);color:var(--red)}
@@ -212,7 +219,7 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
 @media(max-width:900px){
   .hero .wrap,.two,.money,.rifa{grid-template-columns:minmax(0,1fr)}
   .grid3{grid-template-columns:minmax(0,1fr)}
-  .jornadas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .jornadas{grid-template-columns:repeat(5,minmax(0,1fr))}
   .show{aspect-ratio:4/3}
 }
 @media(max-width:640px){nav ul{display:none}nav .pill{margin-left:auto;min-height:44px;padding:8px 18px}.ticket,.clap{transform:none}}
@@ -236,10 +243,18 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
   </div>
 </nav>
 
-<section class="intro" aria-label="La Casita 2.0">
-  <video class="v-front" autoplay muted loop playsinline poster="img/fiesta-poster.jpg" aria-label="Flyer animado de La Casita 2.0"><source src="img/fiesta.mp4" type="video/mp4"></video>
+<section class="intro" aria-label="Detrás de escena de Casita Robada">
+  <div class="slides" id="slides">
+    <img src="img/rodaje/j1-camara.jpg" alt="Armando la cámara en el rodaje de la tesis" class="on">
+    <img src="img/equipo/g09516.jpg" alt="Gabo con una luz en un pasillo de FADU">
+    <img src="img/rodaje/j1-baul.jpg" alt="Preparando el equipo en el baúl">
+    <img src="img/equipo/g09509.jpg" alt="Cande saludando en un pasillo de FADU">
+    <img src="img/rodaje/j1-auto.jpg" alt="Escena en el auto">
+    <img src="img/equipo/g09518.jpg" alt="Gabo con el brazo en alto en un pasillo de FADU">
+  </div>
+  <div class="intro-tag"><span class="kick">Cola de pescado · tesis en rodaje</span><p class="wide">Jornada 6 <span class="tag">filmada</span></p></div>
   <div class="intro-bar">
-    <a class="pill white" href="https://otrahistoria.com.ar/evento/la-casita-2/" target="_blank" rel="noopener">Comprar entradas</a>
+    <a class="pill white" href="#tesis">Diario de rodaje</a>
     <a class="pill ink" href="https://tecito.app/casitarobadaprod" target="_blank" rel="noopener">Doná un tecito</a>
   </div>
 </section>
@@ -255,7 +270,7 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
       <h1 class="wide">Casita<br><span class="tag">Robada</span></h1>
       <p class="lede">Somos ocho estudiantes de Diseño de Imagen y Sonido que armaron su propia casa para filmar. Ahora estamos rodando nuestra tesis.</p>
       <div class="ctas">
-        <a class="pill white" href="https://otrahistoria.com.ar/evento/la-casita-2/" target="_blank" rel="noopener">Entradas · viernes 11/12</a>
+        <a class="pill white" href="#tesis">Seguí el rodaje</a>
         <a class="pill ink" href="#integrantes">Conocé la casa</a>
       </div>
     </div>
@@ -267,8 +282,8 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
 </header>
 
 <div class="ticker" aria-hidden="true"><div>
-  <span>La Casita 2.0</span><span><i>★</i></span><span>Viernes 11/12</span><span><i>★</i></span><span>Tesis en rodaje</span><span><i>★</i></span><span>Sin mate no vengas</span><span><i>★</i></span>
-  <span>La Casita 2.0</span><span><i>★</i></span><span>Viernes 11/12</span><span><i>★</i></span><span>Tesis en rodaje</span><span><i>★</i></span><span>Sin mate no vengas</span><span><i>★</i></span>
+  <span>Cola de pescado</span><span><i>★</i></span><span>6 de 10 jornadas</span><span><i>★</i></span><span>Tesis en rodaje</span><span><i>★</i></span><span>Sin mate no vengas</span><span><i>★</i></span>
+  <span>Cola de pescado</span><span><i>★</i></span><span>6 de 10 jornadas</span><span><i>★</i></span><span>Tesis en rodaje</span><span><i>★</i></span><span>Sin mate no vengas</span><span><i>★</i></span>
 </div></div>
 
 <section class="band light" id="nosotros">
@@ -334,19 +349,19 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
       <span class="kick">la tesis</span>
       <h2 class="wide">Estamos <span class="tag">filmando</span></h2>
       <div class="pav"><img src="img/szmukler.png" alt="Cátedra Szmukler · Proyecto Audiovisual"><span>Proyecto final de PAV 4</span></div>
-      <p class="lead" style="color:#fff">Es nuestro proyecto final de PAV 4: son 8 jornadas de rodaje para el proyecto más grande que hicimos como casa. Acá vamos marcando cada día.</p>
-      <ol class="jornadas" aria-label="Avance del rodaje: 2 de 8 jornadas filmadas">
-        <li class="ok">1</li><li class="ok">2</li><li class="next">3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li>
+      <p class="lead" style="color:#fff">Es nuestro proyecto final de PAV 4: son 10 jornadas de rodaje para el proyecto más grande que hicimos como casa. Acá vamos marcando cada día.</p>
+      <ol class="jornadas" aria-label="Avance del rodaje: 6 de 10 jornadas filmadas">
+        <li class="ok">1</li><li class="ok">2</li><li class="ok">3</li><li class="ok">4</li><li class="ok">5</li><li class="ok">6</li><li>7</li><li>8</li><li>9</li><li>10</li>
       </ol>
-      <p class="jnote">2 de 8 jornadas filmadas · la 3 es el martes 8/12</p>
+      <p class="jnote">6 de 10 jornadas filmadas · la próxima fecha está por confirmar</p>
     </div>
     <aside class="clap">
       <div class="stripe" aria-hidden="true"></div>
-      <p class="big">Jornada 03</p>
+      <p class="big">Próxima</p>
       <dl class="rows">
-        <div><dt>Cuándo</dt><dd>Martes 8/12</dd></div>
+        <div><dt>Cuándo</dt><dd>A confirmar</dd></div>
         <div><dt>Rodaje</dt><dd>Tesis · Casita Robada</dd></div>
-        <div><dt>Avance</dt><dd>2 de 8 jornadas</dd></div>
+        <div><dt>Avance</dt><dd>6 de 10 jornadas</dd></div>
       </dl>
       <a class="pill white" style="margin-top:18px" href="https://tecito.app/casitarobadaprod" target="_blank" rel="noopener">Ayudanos con un Tecito</a>
     </aside>
@@ -375,19 +390,21 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
         </li>
         <li class="ok"><span class="dn">02</span><div><div class="dl">San Martín</div><div class="dd">dom 6/12</div></div><span class="st">Filmada</span>
         </li>
-        <li class="next"><span class="dn">03</span><div><div class="dl">Casa Florida</div><div class="dd">mar 8/12</div></div><span class="st">Próxima</span>
+        <li class="ok"><span class="dn">03</span><div><div class="dl">Casa Florida</div><div class="dd">mar 8/12</div></div><span class="st">Filmada</span>
         </li>
-        <li class=""><span class="dn">04</span><div><div class="dl">Casa Florida</div><div class="dd">dom 13/12</div></div><span class="st">Por filmar</span>
+        <li class="ok"><span class="dn">04</span><div><div class="dl">Casa Florida</div><div class="dd">jue 10/12</div></div><span class="st">Filmada</span>
         </li>
-        <li class=""><span class="dn">05</span><div><div class="dl">Casa Florida</div><div class="dd">lun 14/12</div></div><span class="st">Por filmar</span>
+        <li class="ok"><span class="dn">05</span><div><div class="dl">Casa Florida</div><div class="dd">dom 13/12</div></div><span class="st">Filmada</span>
         </li>
-        <li class=""><span class="dn">06</span><div><div class="dl">Playa La Lucila</div><div class="dd">mié 16/12</div></div><span class="st">Por filmar</span>
+        <li class="ok"><span class="dn">06</span><div><div class="dl">Casa Florida</div><div class="dd">lun 14/12</div></div><span class="st">Filmada</span>
         </li>
-        <li class=""><span class="dn">07</span><div><div class="dl">Casa Florida</div><div class="dd">vie 18/12</div></div><span class="st">Por filmar</span>
+        <li class=""><span class="dn">07</span><div><div class="dl">Playa La Lucila</div><div class="dd">fecha a confirmar</div></div><span class="st">Por filmar</span>
         </li>
-        <li class=""><span class="dn">08</span><div><div class="dl">Prólogo · La Playa</div><div class="dd">sáb 19/12</div></div><span class="st">Por filmar</span>
+        <li class=""><span class="dn">08</span><div><div class="dl">Casa Florida</div><div class="dd">fecha a confirmar</div></div><span class="st">Por filmar</span>
         </li>
-        <li class="bk"><span class="dn">+</span><div><div class="dl">Casa Florida</div><div class="dd">dom 20/12 · día de reserva, por las dudas</div></div><span class="st">Reserva</span></li>
+        <li class=""><span class="dn">09</span><div><div class="dl">Casa Florida</div><div class="dd">fecha a confirmar</div></div><span class="st">Por filmar</span>
+        </li>
+        <li class=""><span class="dn">10</span><div><div class="dl">Reserva · prólogo y regrabaciones</div><div class="dd">lun 21/12</div></div><span class="st">Por filmar</span></li>
     </ol>
   </div>
 </section>
@@ -444,22 +461,21 @@ footer .brand{color:var(--white);font-size:16px}footer .brand img{width:28px}
   <svg class="star" viewBox="0 0 100 100" style="left:40%;top:80px;width:100px" aria-hidden="true"><polygon fill="#fff" points="50,4 61,38 97,38 68,59 79,94 50,72 21,94 32,59 3,38 39,38"/></svg>
   <div class="wrap two">
     <div>
-      <span class="kick">casita robada presenta</span>
+      <span class="kick">casita robada presentó</span>
       <h2 class="wide" style="font-size:clamp(60px,9vw,130px)">La Casita <span class="tag">2.0</span></h2>
       <p class="lineup">Sofi CC <i>★</i> Muñeko</p>
-      <p style="font-size:21px;letter-spacing:-.03em">Una noche de pop y electrónica para despedir el año y bancar nuestra tesis. Todo lo que se junta va directo al rodaje.</p>
+      <p style="font-size:21px;letter-spacing:-.03em">El viernes 11/12 hicimos una noche de pop y electrónica para despedir el año y bancar la tesis. Gracias a cada persona que vino a bailar: todo lo que juntamos va directo al rodaje.</p>
     </div>
     <aside class="ticket">
       <dl class="rows">
-        <div><dt>Cuándo</dt><dd>Viernes 11/12 · de 23:59 a 6 hs</dd></div>
+        <div><dt>Cuándo</dt><dd>Fue el viernes 11/12</dd></div>
         <div><dt>Dónde</dt><dd>Otra Historia Centro Cultural · Estomba 851, Villa Ortúzar</dd></div>
         <div><dt>Música</dt><dd>Pop, electropop, perreo, reggaetón y alternativo</dd></div>
       </dl>
       <div class="prices">
-        <div class="price hot"><div>Preventa<small>últimas, más baratas</small></div><b>$10.000</b></div>
-        <div class="price"><div>Anticipada general</div><b>$12.000</b></div>
+        <div class="price hot"><div>La fiesta ya fue<small>¡gracias por venir!</small></div><b>✓</b></div>
       </div>
-      <a class="pill blue" href="https://otrahistoria.com.ar/evento/la-casita-2/" target="_blank" rel="noopener">Comprar entradas</a>
+      <a class="pill blue" href="https://tecito.app/casitarobadaprod" target="_blank" rel="noopener">Seguí bancando con un tecito</a>
     </aside>
   </div>
 </section>
@@ -569,12 +585,8 @@ const TECITO = {
 }
 
 {
-  const box=document.querySelector('.intro'),fr=document.querySelector('.v-front');
-  const AR=1474/1842;
-  const fit=()=>{const W=box.clientWidth,H=box.clientHeight,f=(H/W)*AR;fr.removeAttribute('style');
-    if(f>1){fr.style.objectFit='contain';fr.style.objectPosition='50% 0%';}
-    else{const top=Math.min(Math.max(.645-f/2,0),1-f);fr.style.objectPosition='50% '+(f<1?top/(1-f)*100:50)+'%';}};
-  new ResizeObserver(fit).observe(box);fit();
+  const sl=[...document.querySelectorAll('#slides img')];let k=0;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{sl[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on')},4500);
 }
 </script>
 </body>
